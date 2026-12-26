@@ -416,7 +416,11 @@ h2 + p { margin-top: 1.35em; }
 }
 .coding .split { padding-bottom: clamp(56px, 5vw, 80px); }
 .coding em { font-style: normal; color: #ff7548; }
-.coding .split p { color: #c2c1c3; max-width: 26em; }
+.coding-copy p { color: #c2c1c3; max-width: 26em; }
+.coding-copy h2 + p { color: white; font-weight: 600; text-wrap: balance; }
+.coding-copy p + p { margin-top: .55em; }
+.coding-copy a { white-space: nowrap; color: #ff9878; text-decoration: underline; text-underline-offset: .24em; }
+.coding-copy a:hover { color: white; }
 .office {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -523,6 +527,15 @@ kbd { white-space: nowrap; font: 500 .9em "Public Sans",sans-serif; padding: .05
 #setup ol { padding: 0; list-style: none; }
 #setup li { position: relative; counter-increment: step; padding-left: 3.15em; }
 #setup li + li { margin-top: 2.25em; }
+#shortcuts dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .5em 1em;
+  margin: .8em 0 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.9;
+}
+#shortcuts dd { margin: 0; color: var(--muted); }
 #setup li::before {
   content: counter(step);
   position: absolute;
@@ -557,7 +570,7 @@ footer a.brand { font-size: 21px; margin-right: auto; }
   .split { grid-template-columns: 1fr; padding-block: 60px; gap: 32px; }
   h2 { font-size: clamp(28px, 7.7vw, 42px); }
   .coding .split { padding-block: 60px 44px; }
-  .coding .split p { max-width: none; }
+  .coding-copy p { max-width: none; }
   .office { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 54px; }
   .console { font-size: clamp(13px, 3.6vw, 16px); }
   .terminal { padding-inline: 1.4em; }

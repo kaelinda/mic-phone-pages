@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf9">
   <title>Mic Phone · 把 iPhone 变成 Mac 的无线麦克风</title>
-  <meta name="description" content="办公室 i 人的 Vibe Coding 神器。把 iPhone 变成 Mac 的随身麦克风，轻声说需求，抬头写代码。Mic Phone 通过局域网加密直连，不保存录音。">
+  <meta name="description" content="轻声说需求，抬头写代码。Mic Phone 把 iPhone 变成 Mac 的随身麦克风，搭配豆包输入法或微信输入法，Vibe Coding 事半功倍。局域网加密直连，不保存录音。">
   <link rel="icon" href="images/mic-phone.png">
   <link rel="stylesheet" href="landing/font.css">
   <link rel="stylesheet" href="landing/site.css">
@@ -134,9 +134,10 @@
 
     <section class="coding" id="coding" aria-labelledby="coding-title">
       <div class="wrap split">
-        <div>
-          <h2 id="coding-title">你的手机，也是你的<br><em>Vibe Coding</em> 外设。</h2>
-          <p>在 Mac 上点进编程助手的输入框，对着手机说需求。检查好提示词，点「发送」就能按下回车。</p>
+        <div class="coding-copy">
+          <h2 id="coding-title">你的手机，就是最佳<br><em>Vibe Coding</em> 外设。</h2>
+          <p>搭配语音输入法，Vibe Coding 事半功倍。</p>
+          <p>在 Mac 上选<a href="#shortcuts" aria-label="豆包输入法快捷键">豆包输入法</a>或<a href="#shortcuts" aria-label="微信输入法快捷键">微信输入法</a>。点进编程助手的输入框，按住 iPhone 上的麦克风说需求。松手检查提示词，点「发送」就能按下回车。</p>
         </div>
         <div class="console">
           <div class="window">
@@ -244,9 +245,15 @@ open "build/Mic Phone.app"</code></pre>
             <h3>按照设备自检完成授权</h3>
             <p>在 Mac「设备概览」点「设备自检」，按提示授权模拟按键。再到「麦克风」页安装虚拟麦克风驱动。</p>
           </li>
-          <li>
+          <li id="shortcuts">
             <h3>选好输入法的长按键</h3>
-            <p>先用键盘确认哪个键能唤起语音输入，再到 Mac「快捷键」页添加预设。微信输入法可以试试 <kbd>Fn</kbd>，豆包可以试试右 <kbd>Control</kbd>。</p>
+            <p>先用键盘试一下，确认按住能说话，松手就结束。再到 Mac「快捷键」页，按输入法的实际设置添加预设。</p>
+            <dl>
+              <dt>豆包输入法</dt>
+              <dd><kbd>右 Control</kbd> 或 <kbd>右 Command</kbd></dd>
+              <dt>微信输入法</dt>
+              <dd><kbd>Fn</kbd></dd>
+            </dl>
           </li>
           <li>
             <h3>在手机上启用语音输入</h3>
