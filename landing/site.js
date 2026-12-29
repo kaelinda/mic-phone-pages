@@ -139,7 +139,31 @@ dictate.addEventListener('click', () => {
   sample = (sample + 1) % examples.length;
   showPrompt(examples[sample]);
 });
-erase.addEventListener('click', () => showPrompt(promptText.textContent.slice(0, -1)));
+let eraseTimer;
+let repeating = false;
+function eraseOne() {
+  if (!erase.disabled) showPrompt(promptText.textContent.slice(0, -1));
+}
+function repeatErase() {
+  repeating = true;
+  eraseOne();
+  if (!erase.disabled) eraseTimer = setTimeout(repeatErase, 110);
+}
+function endErase() { clearTimeout(eraseTimer); }
+erase.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  repeating = false;
+  erase.releasePointerCapture(event.pointerId);
+  eraseTimer = setTimeout(repeatErase, 450);
+});
+for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) {
+  erase.addEventListener(type, endErase);
+}
+window.addEventListener('blur', endErase);
+erase.addEventListener('contextmenu', event => event.preventDefault());
+erase.addEventListener('click', event => {
+  if (!repeating || event.detail === 0) eraseOne();
+});
 send.addEventListener('click', () => showPrompt(promptText.textContent, true));
 
 const screens = document.querySelectorAll('.device img');
@@ -148,3 +172,19 @@ document.querySelectorAll('.modes details').forEach((mode, index) => {
     if (mode.open) screens.forEach((screen, i) => screen.hidden = i !== index);
   });
 });
+
+// A local preview of the three shortcuts. Without JavaScript all explanations stay visible.
+const skyToolbar = document.querySelector('.sky-toolbar');
+const skyActions = skyToolbar.querySelectorAll('button');
+function explainShortcut(action) {
+  for (const button of skyActions) {
+    const selected = action === button;
+    button.setAttribute('aria-pressed', String(selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for (const button of skyActions) {
+  button.addEventListener('click', () => explainShortcut(button));
+}
+explainShortcut(skyActions[0]);
+skyToolbar.hidden = false;
