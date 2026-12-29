@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf9">
   <title>Mic Phone · 把 iPhone 变成 Mac 的无线麦克风</title>
-  <meta name="description" content="轻声说需求，抬头写代码。Mic Phone 把 iPhone 变成 Mac 的随身麦克风，搭配豆包输入法或微信输入法，Vibe Coding 事半功倍。局域网加密直连，不保存录音。">
+  <meta name="description" content="用 iPhone 给 Mac 收音、说话打字，或遥控 ChatGPT 的 Skydive。Mic Phone 支持语音输入、长按连删和无线麦克风，局域网加密直连，不保存录音。">
   <link rel="icon" href="images/mic-phone.png">
   <link rel="stylesheet" href="landing/font.css">
-  <link rel="stylesheet" href="landing/site.css">
-  <script defer src="landing/site.js"></script>
+  <link rel="stylesheet" href="landing/site.css?v=9367fc0a">
+  <script defer src="landing/site.js?v=86c1c7e6"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,6 +41,7 @@
         <nav id="navigation" aria-label="主导航">
           <a href="#coding">Vibe Coding</a>
           <a href="#features">功能概览</a>
+          <a href="#skydive">Skydive</a>
           <a href="#privacy">隐私保护</a>
           <a href="#faq">常见问题</a>
         </nav>
@@ -149,7 +150,7 @@
           </div>
           <div class="keys">
             <button type="button" class="keycap" id="dictate"><svg><use href="#mic"/></svg>说一句</button>
-            <button type="button" class="keycap" id="erase">
+            <button type="button" class="keycap" id="erase" title="轻点删除一个字，长按连续删除">
               <svg viewBox="0 0 22 20"><path d="M8 3h11q2 0 2 2v10q0 2-2 2H8L1 10zM10 7l6 6m0-6-6 6"/></svg>删除
             </button>
             <button type="button" class="keycap" id="send">
@@ -175,11 +176,11 @@
         <h2 id="mode-title">一部 iPhone，<br>三种用法。</h2>
         <details name="modes" open>
           <summary><svg><use href="#wave"/></svg>语音输入</summary>
-          <p>按住说话，手机一边收音，一边让 Mac 按住输入法快捷键。松手时，两边一起停。写邮件、回消息，都能用你熟悉的输入法。</p>
+          <p>按住说话，手机收音，Mac 同时按住输入法快捷键。松手后检查文字，轻点「删除」删一个字，长按就能连续删除。</p>
         </details>
         <details name="modes">
           <summary><svg><use href="#mic"/></svg>无线麦克风</summary>
-          <p>开会或录音时，点「开始收音」，在 Mac 的会议或录音软件里选 Mic Phone。手机会一直传送声音，直到你点「停止收音」。</p>
+          <p>开会或录音时，点「开始收音」，在 Mac 的会议或录音软件里选 Mic Phone。也可以开启 <a href="#skydive">Skydive 遥控</a>，直接对着手机说出任务。</p>
         </details>
         <details name="modes">
           <summary><svg><use href="#keyboard"/></svg>键盘遥控</summary>
@@ -196,6 +197,46 @@
       </figure>
     </section>
 
+    <section id="skydive" class="wrap split" aria-labelledby="sky-title">
+      <div class="sky-copy">
+        <h2 id="sky-title">对着 iPhone 说，<br>让 <em>Skydive</em> 动手。</h2>
+        <p>看着 Mac 上的表格，对手机说「按日期排一下」。想起还有个要求，接着说「最新的放在最上面」。</p>
+        <ol>
+          <li>先在 Mac 的 ChatGPT 里<a href="https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows">设置 Skydive</a>，允许使用麦克风。</li>
+          <li>更新两端 Mic Phone。在 Mac 授权模拟按键，打开「快捷键 → Skydive 遥控」。</li>
+          <li>在 iPhone 选「无线麦克风 → 开始收音」。等 Mac 收到声音，系统输入显示 Mic Phone，就能点「唤起」。</li>
+        </ol>
+      </div>
+      <div class="sky-preview" role="group" aria-label="Skydive 快捷键演示">
+        <div class="sky-toolbar" hidden>
+          <button type="button" aria-controls="sky-open" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M11 13 21 3m-7 0h7v7"/></svg>唤起
+          </button>
+          <button type="button" aria-controls="sky-voice" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#mic"/></svg>切换语音
+          </button>
+          <button type="button" aria-controls="sky-stop" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>停止任务
+          </button>
+        </div>
+        <div class="sky-keys" aria-live="polite" aria-atomic="true">
+          <div id="sky-open">
+            <div><kbd>⌃ Control</kbd> + <kbd>空格</kbd></div>
+            <p>唤起 Skydive。请先确认 ChatGPT 的唤起快捷键使用默认设置。再按一次会最小化窗口。</p>
+          </div>
+          <div id="sky-voice">
+            <div><kbd>⌘ Command</kbd> + <kbd>D</kbd></div>
+            <p>Skydive 活跃时，在打字和语音之间切换。如果麦克风已打开，直接说话就好。</p>
+          </div>
+          <div id="sky-stop">
+            <div><kbd>Esc</kbd> <span aria-label="然后">→</span> <kbd>Esc</kbd></div>
+            <p>一秒内连按两次 Esc 来停止任务。若输入框里光标在闪，请在 Mac 点「停止」，避免清空草稿。</p>
+          </div>
+        </div>
+        <small>按键演示 · 停止任务后，手机仍会收音</small>
+      </div>
+    </section>
+
     <section id="privacy" class="privacy" aria-labelledby="privacy-title">
       <div class="wrap">
         <div class="connection" aria-hidden="true">
@@ -210,7 +251,7 @@
         </div>
         <h2 id="privacy-title">代码可以开源，<span>你的声音不必。</span></h2>
         <p>语音输入默认按住才收音，松手就停。<br>Mic Phone 通过局域网把声音加密传给配对的 Mac，不上传云端，也不保存录音。</p>
-        <p>语音识别是否联网，取决于 Mac 上的输入法。处理敏感内容时，请选用公司允许的离线输入法。</p>
+        <p>Mac 上的输入法和 Skydive 可能使用云端服务。处理敏感内容前，请检查接收声音的应用及其数据设置。</p>
       </div>
     </section>
 
@@ -276,7 +317,11 @@ open "build/Mic Phone.app"</code></pre>
       <div>
         <details>
           <summary>在公司使用，声音会上传到云端吗？</summary>
-          <p>Mic Phone 只把声音传给配对的 Mac。输入法拿到声音后是否使用云端识别，取决于它的服务和设置。处理公司资料前，请确认输入法和网络符合公司的要求。</p>
+          <p>Mic Phone 只把声音传给配对的 Mac。输入法可能使用云端识别，Skydive 也可能将音频和屏幕内容交给云端处理。处理公司资料前，请确认所用应用符合公司的要求。</p>
+        </details>
+        <details>
+          <summary>点了「停止任务」，为什么手机还在收音？</summary>
+          <p>「停止任务」只给 Skydive 发送快捷键。请在 Mac 上确认任务已经结束，必要时点 Skydive 的「停止」。要结束声音传输，请在手机或 Mac 上另点「停止收音」。</p>
         </details>
         <details>
           <summary>诊断日志会留下我说过的话吗？</summary>
