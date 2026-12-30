@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfbf9">
-  <title>Mic Phone · 把 iPhone 变成 Mac 的无线麦克风</title>
-  <meta name="description" content="用 iPhone 给 Mac 收音、说话打字，或遥控 ChatGPT 的 Skydive。Mic Phone 支持语音输入、长按连删和无线麦克风，局域网加密直连，不保存录音。">
+  <title>Mic Phone · 对着 iPhone 说，Mac 上就出字</title>
+  <meta name="description" content="在工位轻声口述提示词，不用凑近电脑。按住 iPhone 说话，Mic Phone 同步按住 Mac 输入法的语音键。开会时，iPhone 还能当无线麦克风。源码已在 GitHub 公开。">
   <link rel="icon" href="images/mic-phone.png">
   <link rel="stylesheet" href="landing/font.css">
-  <link rel="stylesheet" href="landing/site.css?v=9367fc0a">
+  <link rel="stylesheet" href="landing/site.css?v=e99e8808">
   <script defer src="landing/site.js?v=86c1c7e6"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="iphone" viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="3"/><path d="M10.5 19.3h3"/></symbol>
     <symbol id="mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.6"/><path d="M1 19.6h22"/></symbol>
     <symbol id="mic" viewBox="0 0 24 24">
@@ -40,22 +41,22 @@
         <a class="brand" href="#top"><img src="images/mic-phone.png" width="44" height="44" alt="">Mic Phone</a>
         <nav id="navigation" aria-label="主导航">
           <a href="#coding">Vibe Coding</a>
-          <a href="#features">功能概览</a>
+          <a href="#features">使用场景</a>
           <a href="#skydive">Skydive</a>
           <a href="#privacy">隐私保护</a>
           <a href="#faq">常见问题</a>
         </nav>
-        <a class="pill dark" href="#get">安装指南 <svg><use href="#down"/></svg></a>
+        <a class="pill dark" href="https://github.com/kaelinda/mic-phone" aria-label="GitHub · 查看 Mic Phone 源码">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单"><span></span><span></span></button>
       </header>
 
       <section class="hero wrap" aria-labelledby="headline">
         <div class="intro">
-          <div class="tag"><svg><use href="#wave"/></svg>办公室 i 人的 Vibe Coding 神器</div>
-          <h1 id="headline">轻声说需求，<br><em>抬头写代码。</em></h1>
-          <p>把 iPhone 变成 Mac 的随身麦克风。<br>和 AI 对话，不必让整个办公室旁听。</p>
+          <div class="tag"><svg aria-hidden="true"><use href="#wave"/></svg>语音输入 · 无线麦克风</div>
+          <h1 id="headline">对着 iPhone 说，<br><em>Mac 上就出字。</em></h1>
+          <p>在工位给 AI 提需求，不用凑近电脑。<br>按住手机轻声说，Mac 输入法帮你打字。</p>
           <div class="actions">
-            <a class="pill primary" href="#get"><svg><use href="#apple"/></svg>安装 Mic Phone</a>
+            <a class="pill primary" href="#get"><svg aria-hidden="true"><use href="#apple"/></svg>查看安装指南</a>
             <button type="button" class="pill play" hidden>
               <svg viewBox="0 0 20 20" stroke="none" fill="currentColor">
                 <path class="start" d="M4 3.6a1.55 1.55 0 0 1 2.34-1.34l11 6.4a1.54 1.54 0 0 1 0 2.68l-11 6.4A1.55 1.55 0 0 1 4 16.4Z"/>
@@ -136,9 +137,9 @@
     <section class="coding" id="coding" aria-labelledby="coding-title">
       <div class="wrap split">
         <div class="coding-copy">
-          <h2 id="coding-title">你的手机，就是最佳<br><em>Vibe Coding</em> 外设。</h2>
-          <p>搭配语音输入法，Vibe Coding 事半功倍。</p>
-          <p>在 Mac 上选<a href="#shortcuts" aria-label="豆包输入法快捷键">豆包输入法</a>或<a href="#shortcuts" aria-label="微信输入法快捷键">微信输入法</a>。点进编程助手的输入框，按住 iPhone 上的麦克风说需求。松手检查提示词，点「发送」就能按下回车。</p>
+          <h2 id="coding-title">一长段需求，<br><em>不用逐字敲。</em></h2>
+          <p>把报错、复现步骤和预期效果一起说给 AI。</p>
+          <p>点进编程助手的输入框，按住 iPhone 说话。Mac 上的<a href="#shortcuts" aria-label="豆包输入法快捷键">豆包输入法</a>或<a href="#shortcuts" aria-label="微信输入法快捷键">微信输入法</a>会把语音转成文字。松手先检查，点「删除」改掉错字，确认后再点「发送」。</p>
         </div>
         <div class="console">
           <div class="window">
@@ -161,26 +162,26 @@
       </div>
       <div class="wrap office">
         <div>
-          <h3><svg aria-hidden="true"><use href="#wave"/></svg>小声说，大胆写。</h3>
-          <p>把手机拿近一点，轻声说出想改的地方。<br>和 AI 结对编程，不用全组参加。</p>
+          <h3><svg aria-hidden="true"><use href="#wave"/></svg>不想让整个办公室旁听？</h3>
+          <p>靠着椅背看屏幕，把 iPhone 拿到嘴边。<br>像发语音消息一样轻声说，不用提高音量。</p>
         </div>
         <div>
-          <h3><svg aria-hidden="true"><use href="#iphone"/></svg>让麦克风迁就你的坐姿。</h3>
-          <p>靠着椅背看屏幕，把手机举到嘴边。<br>不必低头凑近电脑，脖子也能歇一歇。</p>
+          <h3><svg aria-hidden="true"><use href="#iphone"/></svg>说一大段，还得一直按着 Fn？</h3>
+          <p>在手机上选「点击开关」，点一下就能松手。<br>Mic Phone 替你按住快捷键，说完再点一下就停。</p>
         </div>
       </div>
     </section>
 
     <section id="features" class="wrap split modes" aria-labelledby="mode-title">
       <div class="mode-copy">
-        <h2 id="mode-title">一部 iPhone，<br>三种用法。</h2>
+        <h2 id="mode-title">写消息、开会，<br>或是遥控 Mac。</h2>
         <details name="modes" open>
           <summary><svg><use href="#wave"/></svg>语音输入</summary>
-          <p>按住说话，手机收音，Mac 同时按住输入法快捷键。松手后检查文字，轻点「删除」删一个字，长按就能连续删除。</p>
+          <p>回长消息、记灵感时，把光标放进 Mac 的输入框。按住手机说话，松手就停，文字直接留在光标处。轻点「删除」删一个字，长按可以连续删除。</p>
         </details>
         <details name="modes">
           <summary><svg><use href="#mic"/></svg>无线麦克风</summary>
-          <p>开会或录音时，点「开始收音」，在 Mac 的会议或录音软件里选 Mic Phone。也可以开启 <a href="#skydive">Skydive 遥控</a>，直接对着手机说出任务。</p>
+          <p>开会时离电脑太远，对方听不清？把手机放在手边，点「开始收音」，在 Mac 的会议或录音软件里选 Mic Phone。也可以开启 <a href="#skydive">Skydive 遥控</a>，直接对着手机说出任务。</p>
         </details>
         <details name="modes">
           <summary><svg><use href="#keyboard"/></svg>键盘遥控</summary>
@@ -249,7 +250,7 @@
           </svg>
           <span></span><svg><use href="#mac"/></svg>
         </div>
-        <h2 id="privacy-title">代码可以开源，<span>你的声音不必。</span></h2>
+        <h2 id="privacy-title">你说的话，<span>会传到哪里？</span></h2>
         <p>语音输入默认按住才收音，松手就停。<br>Mic Phone 通过局域网把声音加密传给配对的 Mac，不上传云端，也不保存录音。</p>
         <p>Mac 上的输入法和 Skydive 可能使用云端服务。处理敏感内容前，请检查接收声音的应用及其数据设置。</p>
       </div>
@@ -259,8 +260,11 @@
       <section id="get" class="split" aria-labelledby="get-title">
         <div>
           <h2 id="get-title">安装 Mic Phone</h2>
-          <p>当前开发版仅供有源码访问权限的用户安装。请在 Mac 上准备好 Xcode、Apple Development 签名证书，以及一条连接 iPhone 的数据线。</p>
-          <a href="#setup" class="pill dark">已安装，开始配对 <svg><use href="#down"/></svg></a>
+          <p>当前开发版需要从源码安装。请准备好 Xcode、Apple Development 签名证书和一条 iPhone 数据线，在 Mac 上<a href="https://github.com/kaelinda/mic-phone/archive/refs/heads/source.zip">下载源码压缩包</a>并解压。</p>
+          <div class="install-actions">
+            <a class="pill dark" href="https://github.com/kaelinda/mic-phone">在 GitHub 查看源码 <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="#setup">已安装，开始配对 <svg aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
         </div>
         <div class="install">
           <h3><svg><use href="#mac"/></svg>Mac <span>macOS 14+</span></h3>
@@ -280,11 +284,11 @@ open "build/Mic Phone.app"</code></pre>
         <ol>
           <li>
             <h3>连上同一个局域网</h3>
-            <p>允许两端访问本地网络。在 Mac「设备概览」点「显示配对码」，用 iPhone 扫码。配对码 90 秒内有效，只能用一次。</p>
+            <p>允许两端访问本地网络。在 Mac「设备概览」点「开始配对」→「继续并显示配对码」。在 iPhone 点「扫码或导入二维码」。配对码 90 秒内有效，只能用一次。</p>
           </li>
           <li>
-            <h3>按照设备自检完成授权</h3>
-            <p>在 Mac「设备概览」点「设备自检」，按提示授权模拟按键。再到「麦克风」页安装虚拟麦克风驱动。</p>
+            <h3>完成权限设置</h3>
+            <p>在 Mac「设备概览」点「权限引导」，按提示允许模拟按键、安装虚拟麦克风驱动。</p>
           </li>
           <li id="shortcuts">
             <h3>选好输入法的长按键</h3>
@@ -337,7 +341,7 @@ open "build/Mic Phone.app"</code></pre>
         </details>
         <details>
           <summary>长段口述，需要一直按住吗？</summary>
-          <p>可以在 iPhone 设置里打开「主按钮点击开关」，点一下开始，再点一下结束。语音输入时请让 App 保持在前台。</p>
+          <p>在 iPhone「语音输入」页面选「点击开关」，点一下开始，再点一下结束。语音输入时请让 App 保持在前台。</p>
         </details>
       </div>
     </section>
@@ -345,6 +349,7 @@ open "build/Mic Phone.app"</code></pre>
 
   <footer class="wrap">
     <a class="brand" href="#top"><img src="images/mic-phone.png" width="40" height="40" alt="">Mic Phone</a>
+    <a href="https://github.com/kaelinda/mic-phone">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     <a href="#get">安装指南</a>
     <a href="#top">回到顶部 <svg><use href="#down"/></svg></a>
   </footer>
